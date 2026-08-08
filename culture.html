@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#160b12" />
+  <meta name="description" content="Dünya ülkelerini ve başkentlerini arayın, özel başkent durumlarını öğrenin ve haritada görün." />
+  <title>Genel Kültür: Ülkeler ve Başkentler — AeroAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-page="culture">
+  <div id="appNav"></div>
+  <main class="page-main shell">
+    <section class="page-hero">
+      <div class="page-hero-copy">
+        <span class="eyebrow">Genel kültür • Dünya</span>
+        <h1>Ülkeyi gör.<br>Başkentini kap.</h1>
+        <p>Sadece havacılık kodu değil: ülke–başkent eşleşmesini de öğren. Bir başkent ara, ülkeyi bul; karta dokununca haritada tam konumuna git.</p>
+      </div>
+      <div class="page-hero-side">
+        <div class="hero-stat"><strong>249</strong><span>ISO ülke / bölge kaydı</span></div>
+        <p style="margin:0;color:var(--muted);font-size:11px">Birden fazla başkent veya özel statü bulunan yerlerde “tek cevap” ezberletmek yerine rol ayrımını gösteriyoruz.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="capital-list-title">
+      <div class="study-section-head">
+        <div><span class="eyebrow">Başkent rehberi</span><h2 id="capital-list-title">Dünyanın başkentleri</h2></div>
+        <a class="text-link" href="map.html">Haritada göster →</a>
+      </div>
+
+      <div class="culture-toolbar">
+        <label class="culture-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="cultureSearch" type="search" autocomplete="off" placeholder="Ülke, başkent veya ISO kodu ara…" aria-label="Ülke, başkent veya ISO kodu ara" />
+        </label>
+        <button id="randomCountryBtn" class="random-country-btn" type="button">✦ Rastgele seç</button>
+      </div>
+
+      <div class="culture-meta">
+        <span>◆ Başkent / başkent işlevi</span>
+        <span>○ İdari veya hükümet merkezi</span>
+        <span>Dokun → haritada aç</span>
+      </div>
+      <div id="cultureGrid" class="culture-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="assets/country-data.js"></script>
+  <script src="assets/capital-data.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/navigation.js"></script>
+  <script src="assets/culture.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+(() => {
+  const page = document.body.dataset.page || 'home';
+  const navRoot = document.getElementById('appNav');
+  if (!navRoot) return;
+
+  const items = [
+    ['home', 'index.html', 'Ana Sayfa'],
+    ['course', 'course.html', 'Program'],
+    ['documents', 'documents.html', 'Belgeler'],
+    ['culture', 'culture.html', 'Genel Kültür'],
+    ['regions', 'regions.html', 'Bölgeler'],
+    ['quiz', 'quiz.html', 'Quiz'],
+    ['map', 'map.html', 'Harita']
+  ];
+
+  const desktopItems = items.map(([key, href, label]) =>
+    `<a class="desktop-nav-link ${page === key ? 'active' : ''}" href="${href}">${label}</a>`
+  ).join('');
+
+  navRoot.innerHTML = `
+    <header class="study-header">
+      <a class="brand" href="index.html" aria-label="AeroAtlas ana sayfa">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <span>AeroAtlas</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Ana menü">${desktopItems}</nav>
+      <a class="header-map-link desktop-map-cta" href="map.html">Harita ↗</a>
+    </header>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobil ana menü">
+      <a class="mobile-nav-item ${page === 'home' ? 'active' : ''}" href="index.html"><span>⌂</span><small>Ana</small></a>
+      <a class="mobile-nav-item ${page === 'course' ? 'active' : ''}" href="course.html"><span>▤</span><small>Program</small></a>
+      <a class="mobile-nav-item ${page === 'map' ? 'active' : ''}" href="map.html"><span class="mobile-map-orb">◎</span><small>Harita</small></a>
+      <a class="mobile-nav-item ${page === 'quiz' ? 'active' : ''}" href="quiz.html"><span>✦</span><small>Quiz</small></a>
+      <button id="moreMenuButton" class="mobile-nav-item ${['documents','culture','regions','sources'].includes(page) ? 'active' : ''}" type="button"><span>•••</span><small>Menü</small></button>
+    </nav>
+
+    <div id="moreDrawerBackdrop" class="drawer-backdrop" hidden></div>
+    <aside id="moreDrawer" class="more-drawer" aria-label="Daha fazla menü" aria-hidden="true">
+      <div class="drawer-handle"></div>
+      <div class="drawer-head"><div><small>Daha fazla</small><strong>Çalışma bölümleri</strong></div><button id="moreDrawerClose" type="button" aria-label="Menüyü kapat">×</button></div>
+      <div class="drawer-grid">
+        <a href="documents.html"><span>🛂</span><strong>Belgeler</strong><small>Pasaport, vize, sahtecilik, güvenlik</small></a>
+        <a href="culture.html"><span>◆</span><strong>Genel Kültür</strong><small>Ülkeler, başkentler ve özel başkent durumları</small></a>
+        <a href="regions.html"><span>🌍</span><strong>Bölgeler</strong><small>Schengen, UK, Kanada ve operasyonlar</small></a>
+        <a href="sources.html"><span>✓</span><strong>Kaynaklar</strong><small>ICAO, IATA ve resmî bağlantılar</small></a>
+        <a href="course.html#gun-5"><span>🚪</span><strong>Gate & Boarding</strong><small>Programın son gün konusu</small></a>
+      </div>
+    </aside>
+  `;
+
+  const openBtn = document.getElementById('moreMenuButton');
+  const closeBtn = document.getElementById('moreDrawerClose');
+  const drawer = document.getElementById('moreDrawer');
+  const backdrop = document.getElementById('moreDrawerBackdrop');
+
+  function setDrawer(open) {
+    drawer.classList.toggle('open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    backdrop.hidden = !open;
+    document.body.classList.toggle('drawer-open', open);
+  }
+  openBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  backdrop?.addEventListener('click', () => setDrawer(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+})();

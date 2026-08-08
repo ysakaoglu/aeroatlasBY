@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <meta name="theme-color" content="#160b12" />
+  <meta name="description" content="Tam ekran interaktif dünya haritasında ülkeleri, başkentleri, ISO kodlarını ve IATA/ICAO havalimanı kodlarını keşfedin." />
+  <title>İnteraktif Dünya Haritası — AeroAtlas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="map-page">
+  <div class="map-shell">
+    <div id="worldMap" class="world-map" aria-label="Tam ekran interaktif dünya haritası"></div>
+
+    <header class="map-topbar">
+      <a class="icon-btn" href="index.html" aria-label="Ana sayfaya dön">←</a>
+      <div class="map-title">
+        <span>AeroAtlas</span>
+        <small>Dünya + Başkent Haritası</small>
+      </div>
+      <button id="searchToggle" class="icon-btn" aria-label="Ülke ara">⌕</button>
+    </header>
+
+    <div id="searchPanel" class="search-panel" hidden>
+      <div class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="countrySearch" type="search" inputmode="search" autocomplete="off" placeholder="Ülke, başkent veya kod ara: Ankara, Türkiye, TR…" aria-label="Ülke, başkent veya kod ara" />
+        <button id="searchClose" aria-label="Aramayı kapat">×</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="map-filter-bar" role="group" aria-label="Harita filtresi">
+      <button class="filter-chip active" data-filter="all">Tümü</button>
+      <button class="filter-chip" data-filter="eu">AB</button>
+      <button class="filter-chip" data-filter="schengen">Schengen</button>
+      <span class="filter-divider" aria-hidden="true"></span>
+      <button id="capitalToggle" class="capital-layer-chip active" type="button" aria-pressed="true"><span>◆</span> Başkentler</button>
+    </div>
+
+    <button id="resetView" class="map-fab" aria-label="Dünya görünümüne dön">◎</button>
+
+    <div class="map-gesture-hint" id="gestureHint">🤏 Yakınlaştır • ◆ başkent adları yakınlaşınca görünür</div>
+
+    <aside id="countrySheet" class="country-sheet" aria-live="polite" aria-label="Ülke bilgileri">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <button id="sheetClose" class="sheet-close" aria-label="Bilgi kartını kapat">×</button>
+      <div id="countrySheetContent" class="country-sheet-content">
+        <div class="sheet-empty">
+          <span>🌍</span>
+          <strong>Bir ülkeye dokun</strong>
+          <p>Başkent, ISO ülke kodları ve havalimanı IATA/ICAO kodları burada açılır.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/country-data.js"></script>
+  <script src="assets/capital-data.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/map.js"></script>
+</body>
+</html>

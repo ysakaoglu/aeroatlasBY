@@ -1,0 +1,4 @@
+Airport records were derived on 2026-08-08 from the airportsdata project CSV (release/source current at 2026-08-03).
+Project: https://github.com/mborsetti/airportsdata
+License: MIT
+The source project notes that some airports without an official ICAO Location Indicator may use a pseudo-ICAO identifier.

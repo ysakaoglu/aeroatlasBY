@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#160b12" />
+  <meta name="description" content="Dünya ülkeleri, başkentler, ISO ülke kodları, IATA/ICAO havalimanı kodları, AB ve Schengen üyeliklerini interaktif harita üzerinden öğrenin." />
+  <title>AeroAtlas — Dünya Ülke ve Havalimanı Kodları</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AeroAtlas ana sayfa">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <span>AeroAtlas</span>
+    </a>
+    <div class="home-header-actions"><a class="header-culture-link" href="culture.html">◆ Başkentler</a><a class="header-map-link" href="map.html">Haritayı aç <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <span class="eyebrow">Genel kültür • Havacılık kodları • Ülke bilgileri</span>
+        <h1>Dünyayı kodlarıyla öğren.</h1>
+        <p>Ülkelere dokun, <strong>başkentlerini</strong>, ISO ülke kodlarını ve o ülkedeki havalimanlarının <strong>IATA</strong> + <strong>ICAO</strong> kodlarını gör. AB ve Schengen üyelerini tek bakışta karşılaştır.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="map.html">Tam ekran harita</a>
+          <a class="btn btn-secondary" href="culture.html">Başkentleri çalış</a>
+        </div>
+      </div>
+
+      <div class="quick-card" aria-label="Türkiye hızlı örnek">
+        <div class="quick-card-top">
+          <span class="flag-badge">🇹🇷</span>
+          <div>
+            <span class="mini-label">Hızlı örnek</span>
+            <h2>Türkiye</h2>
+          </div>
+          <span class="status-chip">ISO TR · TUR</span>
+        </div>
+        <div class="quick-capital"><span>◆</span><small>Başkent</small><b>Ankara</b></div>
+        <div class="airport-pills">
+          <span><b>IST</b><small>LTFM</small></span>
+          <span><b>SAW</b><small>LTFJ</small></span>
+          <span><b>ESB</b><small>LTAC</small></span>
+          <span><b>ADB</b><small>LTBJ</small></span>
+          <span><b>AYT</b><small>LTAI</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-preview-section shell" aria-labelledby="map-preview-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">İnteraktif dünya haritası</span>
+          <h2 id="map-preview-title">Ülkeye dokun, başkentini gör</h2>
+        </div>
+        <a class="text-link" href="map.html">Tam ekran göster →</a>
+      </div>
+      <div class="map-preview-card">
+        <div id="homeMap" class="map-preview" aria-label="Dünya ülkeleri interaktif harita önizlemesi"></div>
+        <div class="map-preview-overlay">
+          <span>◆ Başkent noktaları • 👆 Dokun • 🤏 Yakınlaştır</span>
+          <a href="map.html">Haritayı büyüt</a>
+        </div>
+      </div>
+      <div id="homeCountryCard" class="inline-country-card" hidden></div>
+    </section>
+
+    <section id="kod-rehberi" class="guide-section shell">
+      <div class="section-head compact">
+        <div>
+          <span class="eyebrow">Önce farkı bil</span>
+          <h2>ISO, IATA ve ICAO aynı şey değil</h2>
+        </div>
+      </div>
+      <div class="code-guide-grid">
+        <article class="guide-card">
+          <span class="guide-index">01</span>
+          <h3>ISO ülke kodu</h3>
+          <p>Ülkenin kendisini tanımlar. İki ve üç harfli biçimleri vardır.</p>
+          <div class="code-example"><span>Türkiye</span><b>TR</b><b>TUR</b></div>
+        </article>
+        <article class="guide-card accent-strawberry">
+          <span class="guide-index">02</span>
+          <h3>IATA havalimanı kodu</h3>
+          <p>Yolcunun bilette, bagaj etiketinde ve uçuş ekranında en çok gördüğü 3 harfli koddur.</p>
+          <div class="code-example"><span>İstanbul Airport</span><b>IST</b></div>
+        </article>
+        <article class="guide-card accent-coral">
+          <span class="guide-index">03</span>
+          <h3>ICAO location indicator</h3>
+          <p>Operasyon, uçuş planı ve hava trafik hizmetlerinde kullanılan 4 harfli havalimanı göstergesidir.</p>
+          <div class="code-example"><span>İstanbul Airport</span><b>LTFM</b></div>
+        </article>
+      </div>
+      <div class="info-note"><strong>Önemli:</strong> IATA ve ICAO, ülkelere “tek havalimanı kodu” vermez. Bu sitede ülke için ISO kodu; havalimanları için IATA ve ICAO kodları ayrı gösterilir.</div>
+    </section>
+
+    <section class="membership-section shell" aria-labelledby="eu-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">27 ülke</span>
+          <h2 id="eu-title">Avrupa Birliği</h2>
+          <p>Ülkenin başlıca havalimanı için IATA / ICAO çifti.</p>
+        </div>
+        <button class="chip-button" data-toggle-table="euGrid">Tümünü göster</button>
+      </div>
+      <div id="euGrid" class="country-grid collapsed"></div>
+    </section>
+
+    <section class="membership-section shell" aria-labelledby="schengen-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">29 ülke</span>
+          <h2 id="schengen-title">Schengen Bölgesi</h2>
+          <p>25 AB ülkesi + İzlanda, Norveç, İsviçre ve Lihtenştayn.</p>
+        </div>
+        <button class="chip-button" data-toggle-table="schengenGrid">Tümünü göster</button>
+      </div>
+      <div id="schengenGrid" class="country-grid collapsed"></div>
+    </section>
+
+    <section class="sources-section shell" aria-labelledby="sources-title">
+      <div class="section-head compact">
+        <div>
+          <span class="eyebrow">Doğrulama kaynakları</span>
+          <h2 id="sources-title">Kodlar ve başkentler nereden geliyor?</h2>
+        </div>
+      </div>
+      <div class="source-links">
+        <a href="https://www.icao.int/operational-safety/Designators-and-indicators" target="_blank" rel="noreferrer"><strong>ICAO</strong><span>Location Indicators / Doc 7910 açıklaması</span><b>↗</b></a>
+        <a href="https://www.iata.org/en/services/codes/" target="_blank" rel="noreferrer"><strong>IATA</strong><span>Airline & Airport code kaynakları</span><b>↗</b></a>
+        <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_en" target="_blank" rel="noreferrer"><strong>AB</strong><span>Resmî Avrupa Birliği ülke listesi</span><b>↗</b></a>
+        <a href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en" target="_blank" rel="noreferrer"><strong>Schengen</strong><span>Avrupa Komisyonu Schengen alanı</span><b>↗</b></a>
+        <a href="https://www.geonames.org/countries/" target="_blank" rel="noreferrer"><strong>GeoNames</strong><span>ISO ülke ve güncel başkent tablosu</span><b>↗</b></a>
+        <a href="https://unstats.un.org/unsd/geoinfo/geonames/About.htm" target="_blank" rel="noreferrer"><strong>UNGEGN</strong><span>BM ülke, başkent ve coğrafi ad referansı</span><b>↗</b></a>
+      </div>
+    </section>
+
+    <section class="cta-section shell">
+      <div>
+        <span class="eyebrow">Haritada çalış</span>
+        <h2>Ülkeyi gör, başkenti ve kodu hatırla.</h2>
+        <p>Başkent araması, filtreleme, yakınlaştırma ve ülke bilgi kartlarıyla mobilde hızlı tekrar yap.</p>
+      </div>
+      <a class="btn btn-primary" href="map.html">Haritaya geç</a>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>AeroAtlas • Eğitim ve hızlı referans aracı</p>
+    <p class="footer-note">Harita sınır verisi: Natural Earth tabanlı açık GeoJSON. Havalimanı verisi gerektiğinde açık kaynak havalimanı veri setinden yüklenir.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/country-data.js"></script>
+  <script src="assets/capital-data.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
