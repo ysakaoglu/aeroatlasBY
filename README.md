@@ -56,4 +56,4 @@ Tek bir cevapla anlatılması yanıltıcı olabilecek ülkelerde roller ayrıca 
 
 ## Yerelde test
 
-Sadece `index.html` dosyasını klasörden ayırmayın. CSS, JavaScript ve ülke bazlı havalimanı JSON dosyaları göreli yollarla çağrılır. Yerelde test için Live Server gibi küçük bir HTTP sunucusu, doğrudan `file://` açmaktan daha sağlıklıdır.
+Sadece `index.html` dosyasını klasörden ayırmayın. CSS, JavaScript ve ülke bazlı havalimanı JSON dosyaları göreli yollarla çağrılır. Yerelde test için Live Server gibi küçük bir HTTP sunucusu, doğrudan `file://` açmaktan daha sağlıklıdır...
