@@ -4,13 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
   <meta name="theme-color" content="#160b12" />
-  <meta name="description" content="Tam ekran interaktif dünya haritasında ülkeleri, başkentleri, ISO kodlarını ve IATA/ICAO havalimanı kodlarını keşfedin." />
-  <title>İnteraktif Dünya Haritası — AeroAtlas</title>
+  <meta name="description" content="Ülke, başkent, ISO ve havalimanı kodlarını aranabilir operasyon referansı üzerinde inceleyin; kendi ağınız dışındaki kayıtları ezberlemek yerine doğrulayın." />
+  <title>Aranabilir Operasyon Referansı — AeroAtlas</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20260809-3" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260809-4" />
 </head>
 <body class="map-page">
   <div class="map-shell">
@@ -20,7 +20,7 @@
       <a class="icon-btn" href="index.html" aria-label="Ana sayfaya dön">←</a>
       <div class="map-title">
         <span>AeroAtlas</span>
-        <small>Dünya + Başkent Haritası</small>
+        <small>Aranabilir Operasyon Referansı</small>
       </div>
       <button id="searchToggle" class="icon-btn" type="button" aria-label="Ülke ara">⌕</button>
     </header>
@@ -44,7 +44,7 @@
 
     <button id="resetView" class="map-fab" type="button" aria-label="Dünya görünümüne dön">◎</button>
 
-    <div class="map-gesture-hint" id="gestureHint">🤏 Yakınlaştır • ◆ başkent adları yakınlaşınca görünür</div>
+    <div class="map-gesture-hint" id="gestureHint">Referans • 🤏 Yakınlaştır • ezber listesi değil</div>
 
     <aside id="countrySheet" class="country-sheet" aria-live="polite" aria-label="Ülke bilgileri" aria-hidden="true" inert hidden>
       <div class="sheet-handle" aria-hidden="true"></div>
@@ -53,7 +53,7 @@
         <div class="sheet-empty">
           <span>🌍</span>
           <strong>Bir ülkeye dokun</strong>
-          <p>Başkent, ISO ülke kodları ve havalimanı IATA/ICAO kodları burada açılır.</p>
+          <p>Başkent, ISO ve havalimanı kodlarını burada ara. Kendi operasyon ağın dışındaki kayıtlar zorunlu ezber hedefi değildir.</p>
         </div>
       </div>
     </aside>
@@ -63,6 +63,6 @@
   <script src="assets/country-data.js"></script>
   <script src="assets/capital-data.js"></script>
   <script src="assets/common.js"></script>
-  <script src="assets/map.js?v=20260809-5"></script>
+  <script src="assets/map.js?v=20260809-6"></script>
 </body>
 </html>

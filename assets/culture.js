@@ -2,7 +2,15 @@
   const grid = document.getElementById('cultureGrid');
   const search = document.getElementById('cultureSearch');
   const randomBtn = document.getElementById('randomCountryBtn');
+  const scopeButtons = [...document.querySelectorAll('[data-culture-scope]')];
+  const resultCount = document.getElementById('cultureResultCount');
   if (!grid || !search) return;
+
+  const southAmerica = ['AR','BO','BR','CL','CO','EC','GY','PY','PE','SR','UY','VE'];
+  const schengen = typeof SCHENGEN_COUNTRIES !== 'undefined' ? SCHENGEN_COUNTRIES : [];
+  const courseFocus = new Set(['TR','GB','CA','KZ','ET','SG', ...southAmerica, ...schengen]);
+  let activeScope = 'focus';
+  let lastResults = [];
 
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[ch]));
 
@@ -34,17 +42,34 @@
 
   function render() {
     const query = AeroAtlas.normalizeText(search.value.trim());
-    const results = COUNTRY_DATA.filter(c => matches(c, query));
-    grid.innerHTML = results.length
-      ? results.map(cardHtml).join('')
+    const scopedCountries = activeScope === 'focus'
+      ? COUNTRY_DATA.filter(country => courseFocus.has(country.iso2))
+      : COUNTRY_DATA;
+    lastResults = scopedCountries.filter(c => matches(c, query));
+    scopeButtons.forEach(button => {
+      const active = button.dataset.cultureScope === activeScope;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    if (resultCount) {
+      const scopeLabel = activeScope === 'focus' ? 'program odağında' : 'tam referansta';
+      resultCount.textContent = `${lastResults.length} kayıt ${scopeLabel}`;
+    }
+    grid.innerHTML = lastResults.length
+      ? lastResults.map(cardHtml).join('')
       : '<div class="culture-empty"><strong>Sonuç bulunamadı.</strong><br>Ülke adı, başkent veya ISO kodu deneyin.</div>';
   }
 
   search.addEventListener('input', render);
+  scopeButtons.forEach(button => button.addEventListener('click', () => {
+    activeScope = button.dataset.cultureScope;
+    render();
+  }));
   randomBtn?.addEventListener('click', () => {
     search.value = '';
     render();
-    const candidates = COUNTRY_DATA.filter(c => AeroAtlas.capitalsForCountry(c.iso2).length);
+    const candidates = lastResults.filter(c => AeroAtlas.capitalsForCountry(c.iso2).length);
+    if (!candidates.length) return;
     const country = candidates[Math.floor(Math.random() * candidates.length)];
     const card = grid.querySelector(`[data-iso2="${country.iso2}"]`);
     if (!card) return;

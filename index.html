@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#160b12" />
-  <meta name="description" content="Dünya ülkeleri, başkentler, ISO ülke kodları, IATA/ICAO havalimanı kodları, AB ve Schengen üyeliklerini interaktif harita üzerinden öğrenin." />
-  <title>AeroAtlas — Dünya Ülke ve Havalimanı Kodları</title>
+  <meta name="description" content="Profiler, check-in, bilet satış ve pasaport kontrol rollerine göre belge, rota, ülke ve havalimanı bilgisini doğru öncelikle çalışın." />
+  <title>AeroAtlas — Rol Bazlı Havacılık ve Belge Eğitimi</title>
   <link rel="preconnect" href="https://unpkg.com" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css?v=20260809-3" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260809-4" />
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -19,18 +19,18 @@
       <span class="brand-mark" aria-hidden="true">✈</span>
       <span>AeroAtlas</span>
     </a>
-    <div class="home-header-actions"><a class="header-culture-link" href="culture.html">◆ Başkentler</a><a class="header-map-link" href="map.html">Haritayı aç <span aria-hidden="true">↗</span></a></div>
+    <div class="home-header-actions"><a class="header-culture-link" href="roles.html">◎ Rol rehberi</a><a class="header-map-link" href="map.html">Referans haritası <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main>
     <section class="hero shell">
       <div class="hero-copy">
-        <span class="eyebrow">Genel kültür • Havacılık kodları • Ülke bilgileri</span>
-        <h1>Dünyayı kodlarıyla öğren.</h1>
-        <p>Ülkelere dokun, <strong>başkentlerini</strong>, ISO ülke kodlarını ve o ülkedeki havalimanlarının <strong>IATA</strong> + <strong>ICAO</strong> kodlarını gör. AB ve Schengen üyelerini tek bakışta karşılaştır.</p>
+        <span class="eyebrow">Rol bazlı eğitim • Güncel doğrulama • Operasyonel referans</span>
+        <h1>Her şeyi ezberleme.<br>Gerekeni öğren.</h1>
+        <p>Profiler, check-in/gişe ve pasaport kontrolünün görevleri aynı değil. Önce rolünün çekirdeğini öğren; ülke, başkent ve havalimanı verisini ihtiyaç olduğunda <strong>aranabilir referans</strong> olarak kullan.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="map.html">Tam ekran harita</a>
-          <a class="btn btn-secondary" href="culture.html">Başkentleri çalış</a>
+          <a class="btn btn-primary" href="roles.html">Rolünü seç</a>
+          <a class="btn btn-secondary" href="map.html">Referans haritasını aç</a>
         </div>
       </div>
 
@@ -38,7 +38,7 @@
         <div class="quick-card-top">
           <span class="flag-badge">🇹🇷</span>
           <div>
-            <span class="mini-label">Hızlı örnek</span>
+            <span class="mini-label">Operasyonel çekirdek örneği</span>
             <h2>Türkiye</h2>
           </div>
           <span class="status-chip">ISO TR · TUR</span>
@@ -54,18 +54,35 @@
       </div>
     </section>
 
+    <section class="home-role-section shell" aria-labelledby="home-role-title">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Önce görev sınırı</span>
+          <h2 id="home-role-title">Aynı kontuar, farklı sorumluluk.</h2>
+          <p>Doğru çalışma listesi iş unvanına ve işverenin hat ağına göre çıkar.</p>
+        </div>
+        <a class="text-link" href="roles.html">Tam karşılaştırma →</a>
+      </div>
+      <div class="home-role-grid">
+        <a href="roles.html#role-comparison-title"><span>01</span><strong>Profiler / Interviewer</strong><small>Soru tekniği • risk göstergesi • PNR/belge bağlamı • eskalasyon</small></a>
+        <a href="roles.html#role-comparison-title"><span>02</span><strong>Check-in / Gate</strong><small>DCS • bagaj/boarding • kendi ağının IATA kodları • Timatic</small></a>
+        <a href="roles.html#role-comparison-title"><span>03</span><strong>Bilet Satış</strong><small>GDS • fiyat/rota • IATA coğrafyası • popüler destinasyonlar</small></a>
+        <a href="roles.html#role-comparison-title"><span>04</span><strong>Pasaport Kontrolü</strong><small>Kimlik • belge gerçekliği • mevzuat • veri tabanı • ikincil inceleme</small></a>
+      </div>
+    </section>
+
     <section class="map-preview-section shell" aria-labelledby="map-preview-title">
       <div class="section-head">
         <div>
-          <span class="eyebrow">İnteraktif dünya haritası</span>
-          <h2 id="map-preview-title">Ülkeye dokun, başkentini gör</h2>
+          <span class="eyebrow">Aranabilir operasyon referansı</span>
+          <h2 id="map-preview-title">Bilmediğini haritada bul</h2>
         </div>
         <a class="text-link" href="map.html">Tam ekran göster →</a>
       </div>
       <div class="map-preview-card">
         <div id="homeMap" class="map-preview" aria-label="Dünya ülkeleri interaktif harita önizlemesi"></div>
         <div class="map-preview-overlay">
-          <span>◆ Başkent noktaları • 👆 Dokun • 🤏 Yakınlaştır</span>
+          <span>Referans • 👆 Ülkeye dokun • 🤏 Yakınlaştır</span>
           <a href="map.html">Haritayı büyüt</a>
         </div>
       </div>
@@ -75,7 +92,7 @@
     <section id="kod-rehberi" class="guide-section shell">
       <div class="section-head compact">
         <div>
-          <span class="eyebrow">Önce farkı bil</span>
+          <span class="eyebrow">Türünü bil; nadir kodu ara</span>
           <h2>ISO, IATA ve ICAO aynı şey değil</h2>
         </div>
       </div>
@@ -99,7 +116,7 @@
           <div class="code-example"><span>İstanbul Airport</span><b>LTFM</b></div>
         </article>
       </div>
-      <div class="info-note"><strong>Önemli:</strong> IATA ve ICAO, ülkelere “tek havalimanı kodu” vermez. Bu sitede ülke için ISO kodu; havalimanları için IATA ve ICAO kodları ayrı gösterilir.</div>
+      <div class="info-note"><strong>Önemli:</strong> IATA ve ICAO, ülkelere “tek havalimanı kodu” vermez. Kod türlerinin farkını bil; kendi istasyonun, havayolu ağın ve sık hub'larını akıcı öğren. Diğer kayıtları haritada ara.</div>
     </section>
 
     <section class="membership-section shell" aria-labelledby="eu-title">
@@ -107,7 +124,7 @@
         <div>
           <span class="eyebrow">27 ülke</span>
           <h2 id="eu-title">Avrupa Birliği</h2>
-          <p>Ülkenin başlıca havalimanı için IATA / ICAO çifti.</p>
+          <p>Üyelik ve ülke kodu karşılaştırması; havalimanı kayıtları haritada referans olarak açılır.</p>
         </div>
         <button class="chip-button" data-toggle-table="euGrid">Tümünü göster</button>
       </div>
@@ -119,7 +136,7 @@
         <div>
           <span class="eyebrow">29 ülke</span>
           <h2 id="schengen-title">Schengen Bölgesi</h2>
-          <p>25 AB ülkesi + İzlanda, Norveç, İsviçre ve Lihtenştayn.</p>
+          <p>25 AB ülkesi + İzlanda, Norveç, İsviçre ve Lihtenştayn. Güncel seyahat şartı ayrıca doğrulanır.</p>
         </div>
         <button class="chip-button" data-toggle-table="schengenGrid">Tümünü göster</button>
       </div>
@@ -130,10 +147,12 @@
       <div class="section-head compact">
         <div>
           <span class="eyebrow">Doğrulama kaynakları</span>
-          <h2 id="sources-title">Kodlar ve başkentler nereden geliyor?</h2>
+          <h2 id="sources-title">Rol ve veri ayrımını neye dayandırıyoruz?</h2>
         </div>
       </div>
       <div class="source-links">
+        <a href="https://web.shgm.gov.tr/tr/kurumsal-yayinlar/4079-yolcu-hizmetleri" target="_blank" rel="noreferrer"><strong>SHGM</strong><span>Yolcu Hizmetleri eğitim rehberi</span><b>↗</b></a>
+        <a href="https://www.iata.org/en/services/compliance/timatic/" target="_blank" rel="noreferrer"><strong>Timatic</strong><span>Canlı seyahat belgesi ve giriş şartları</span><b>↗</b></a>
         <a href="https://www.icao.int/operational-safety/Designators-and-indicators" target="_blank" rel="noreferrer"><strong>ICAO</strong><span>Location Indicators / Doc 7910 açıklaması</span><b>↗</b></a>
         <a href="https://www.iata.org/en/services/codes/" target="_blank" rel="noreferrer"><strong>IATA</strong><span>Airline & Airport code kaynakları</span><b>↗</b></a>
         <a href="https://european-union.europa.eu/principles-countries-history/eu-countries_en" target="_blank" rel="noreferrer"><strong>AB</strong><span>Resmî Avrupa Birliği ülke listesi</span><b>↗</b></a>
@@ -146,10 +165,10 @@
     <section class="cta-section shell">
       <div>
         <span class="eyebrow">Haritada çalış</span>
-        <h2>Ülkeyi gör, başkenti ve kodu hatırla.</h2>
-        <p>Başkent araması, filtreleme, yakınlaştırma ve ülke bilgi kartlarıyla mobilde hızlı tekrar yap.</p>
+        <h2>Rolünü seç, doğru öncelikle çalış.</h2>
+        <p>Operasyonel çekirdeği akıcı öğren; dinamik kuralları güncel sistemden doğrula; küresel veriyi referans olarak yanında tut.</p>
       </div>
-      <a class="btn btn-primary" href="map.html">Haritaya geç</a>
+      <a class="btn btn-primary" href="roles.html">Rol rehberine geç</a>
     </section>
   </main>
 

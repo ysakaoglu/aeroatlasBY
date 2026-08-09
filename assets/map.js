@@ -170,7 +170,7 @@
       <div class="capital-info-card no-capital"><div class="capital-card-title"><span>◇</span><div><small>Genel kültür</small><strong>Resmî başkent yok</strong></div></div>${capitalInfo.note ? `<p class="capital-note">${escapeHtml(capitalInfo.note)}</p>` : ''}</div>`;
     const curatedHtml = curated ? `
       <div class="featured-airport">
-        <div><small>Öne çıkan havalimanı</small><strong>${curated.name}</strong><span>${curated.city || ''}</span></div>
+        <div><small>Hızlı referans örneği</small><strong>${curated.name}</strong><span>${curated.city || ''}</span></div>
         ${AeroAtlas.airportPairHtml(curated)}
       </div>` : '';
 
@@ -195,13 +195,13 @@
       ${curatedHtml}
 
       <div class="sheet-section-head">
-        <div><small>Havalimanları</small><strong>IATA + ICAO kodları</strong></div>
-        <span class="live-data-chip">Açık veri</span>
+        <div><small>Aranabilir referans</small><strong>Havalimanı IATA + ICAO kodları</strong></div>
+        <span class="live-data-chip">Ezber listesi değil</span>
       </div>
       <div id="airportList" class="airport-list">
         <div class="airport-loading"><span class="spinner"></span> Havalimanı kodları yükleniyor…</div>
       </div>
-      <p class="data-note">Not: IATA 3 harfli ve ICAO 4 harfli kodlar havalimanı/konum kodlarıdır; ülkenin tek bir IATA veya ICAO havalimanı kodu yoktur.</p>
+      <p class="data-note"><strong>Çalışma notu:</strong> IATA 3 harfli ve ICAO 4 harfli kod türlerinin farkını bil. Kendi istasyonun, havayolu ağın ve sık aktarma merkezlerini akıcı öğren; diğer kayıtları ihtiyaç anında ara. Ülkelerin tek bir IATA veya ICAO havalimanı kodu yoktur.</p>
     `;
     sheetContent.scrollTop = 0;
     setSheetOpen(true);
@@ -239,22 +239,22 @@
         </article>
       `).join('');
 
-      let visibleLimit = 12;
+      let visibleLimit = Math.min(curated ? 4 : 3, airports.length);
       const renderAirportBrowser = (query = '') => {
         const normalized = AeroAtlas.normalizeText(query);
         const filtered = normalized
           ? airports.filter(a => AeroAtlas.normalizeText(`${a.name} ${a.city} ${a.iata} ${a.icao}`).includes(normalized))
           : airports;
         const shown = filtered.slice(0, normalized ? 30 : visibleLimit);
-        const searchBox = airports.length > 12
+        const searchBox = airports.length > 4
           ? `<div class="airport-search-inline"><span>⌕</span><input id="airportInlineSearch" type="search" placeholder="Havalimanı, şehir, IATA veya ICAO ara"></div>`
           : '';
         const more = !normalized && filtered.length > visibleLimit
-          ? `<button id="showMoreAirports" class="show-all-airports">Daha fazla göster (${Math.min(50, filtered.length - visibleLimit)})</button>`
+          ? `<button id="showMoreAirports" class="show-all-airports" aria-expanded="false">Daha fazla referans kaydı göster (${filtered.length - visibleLimit})</button>`
           : '';
         const count = normalized
-          ? `<div class="airport-result-count">${filtered.length} sonuç • en fazla 30 kayıt gösteriliyor</div>`
-          : `<div class="airport-result-count">${airports.length} IATA kodlu havalimanı</div>`;
+          ? `<div class="airport-result-count"><strong>${filtered.length} sonuç</strong><span>En fazla 30 kayıt gösteriliyor</span></div>`
+          : `<div class="airport-result-count"><strong>${airports.length} IATA kodlu kayıt</strong><span>Aranabilir referans · tamamını ezberleme hedefi yok</span></div>`;
 
         listEl.innerHTML = searchBox + count + (shown.length ? renderRows(shown) : '<div class="airport-empty-card"><strong>Sonuç bulunamadı.</strong><span>Başka bir şehir, havalimanı adı veya kod deneyin.</span></div>') + more;
 

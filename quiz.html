@@ -1,2 +1,50 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="theme-color" content="#160b12" /><title>Quiz — AeroAtlas</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" /><link rel="stylesheet" href="assets/styles.css?v=20260809-3" /></head>
-<body data-page="quiz"><div id="appNav"></div><main class="page-main shell"><section class="page-hero"><div class="page-hero-copy"><span class="eyebrow">Karışık tekrar</span><h1>16 soru. Hızlı tur.</h1><p>Pasaport, sahtecilik, belge kontrolü, Schengen, UK, Kanada, boarding ve dünya başkentlerini karıştırdım. Yanlışta açıklama gösterir.</p></div><div class="page-hero-side"><div><span class="mini-label">En iyi skor</span><div class="hero-stat"><strong data-best-score>0/16</strong><span>bu cihazda</span></div></div><p style="margin:0;color:var(--muted);font-size:11px;line-height:1.55">Sorular öğrenme amaçlıdır. Gerçek operasyon kararında güncel resmî sistem ve kurum prosedürü esas alınır.</p></div></section><div class="quiz-shell"><section id="quizApp" class="quiz-card"></section><aside class="quiz-side"><div class="quiz-side-card"><strong>Quiz-1 kapsamı</strong><span>Passport • Ticket • Forgery • Inspection stages • Passenger types</span></div><div class="quiz-side-card"><strong>Quiz-2 kapsamı</strong><span>Schengen • UK • Canada</span></div><div class="quiz-side-card"><strong>Genel kültür</strong><span>Ülkeler • Başkentler • Çoklu başkent durumları</span></div></aside></div></main><script src="assets/navigation.js?v=20260809-4"></script><script src="assets/quiz.js?v=20260809-3"></script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#160b12" />
+  <meta name="description" content="Kurs çekirdeğini veya profiler, check-in ve pasaport kontrol rollerini senaryo ağırlıklı quizlerle ayrı ayrı çalışın." />
+  <title>Rol Bazlı Quiz — AeroAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260809-4" />
+</head>
+<body data-page="quiz">
+  <div id="appNav"></div>
+  <main class="page-main shell">
+    <section class="page-hero">
+      <div class="page-hero-copy">
+        <span class="eyebrow">Rol bazlı • Senaryo ağırlıklı</span>
+        <h1>Ezberi değil, kararı test et.</h1>
+        <p>Önce kurs çekirdeğini çöz veya rolünü seç. Başkent soruları mesleki skordan ayrıldı; genel kültür artık kendi isteğe bağlı modunda.</p>
+      </div>
+      <div class="page-hero-side">
+        <div><span class="mini-label">En iyi skor</span><div class="hero-stat"><strong data-best-score>0/0</strong><span data-best-mode>seçili modda</span></div></div>
+        <p style="margin:0;color:var(--muted);font-size:11px;line-height:1.55">Gerçek operasyonda güncel resmî sistem, yetkili veri tabanı ve kurum prosedürü esas alınır.</p>
+      </div>
+    </section>
+
+    <div class="topic-tabs quiz-mode-tabs" role="group" aria-label="Quiz modu">
+      <button class="topic-tab active" type="button" data-quiz-mode="core">Kurs çekirdeği</button>
+      <button class="topic-tab" type="button" data-quiz-mode="profiler">Profiler</button>
+      <button class="topic-tab" type="button" data-quiz-mode="checkin">Check-in / Gişe</button>
+      <button class="topic-tab" type="button" data-quiz-mode="border">Pasaport / Sınır</button>
+      <button class="topic-tab" type="button" data-quiz-mode="culture">Genel kültür</button>
+    </div>
+
+    <div class="quiz-shell">
+      <section id="quizApp" class="quiz-card" aria-live="polite"></section>
+      <aside class="quiz-side">
+        <div class="quiz-side-card"><strong>Mesleki modlar</strong><span>Belge • sistem • soru tekniği • görev sınırı • eskalasyon</span></div>
+        <div class="quiz-side-card"><strong>Dinamik kurallar</strong><span>Doğru cevap çoğu zaman “güncel Timatic/yetkili sistemden doğrula” yaklaşımıdır.</span></div>
+        <div class="quiz-side-card"><strong>Genel kültür</strong><span>Başkent ve özel durumlar ayrı skorda; mesleki yeterliliği tek başına ölçmez.</span></div>
+        <a class="quiz-role-link" href="roles.html">Neden bu şekilde ayrıldı? →</a>
+      </aside>
+    </div>
+  </main>
+  <script src="assets/navigation.js?v=20260809-5"></script>
+  <script src="assets/quiz.js?v=20260809-4"></script>
+</body>
+</html>

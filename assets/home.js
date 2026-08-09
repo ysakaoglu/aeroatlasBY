@@ -7,15 +7,11 @@
     if (!container) return;
     container.innerHTML = countryCodes.map(iso2 => {
       const country = AeroAtlas.countryByIso2(iso2);
-      const airport = AeroAtlas.getCuratedAirport(iso2);
       if (!country) return '';
-      const airportText = airport
-        ? `<span class="mini-airport"><b>${airport.iata}</b><small>${airport.icao}</small></span>`
-        : `<span class="mini-airport muted"><b>—</b><small>Havalimanı yok</small></span>`;
       return `<article class="country-row-card">
         <span class="country-flag">${AeroAtlas.flagEmoji(iso2)}</span>
         <div class="country-row-name"><strong>${country.nameTr}</strong><small>${country.iso2} · ${country.iso3}</small><small class="row-capital">◆ ${AeroAtlas.capitalSummary(iso2)}</small></div>
-        ${airportText}
+        <a class="country-reference-link" href="map.html?country=${country.iso2}" aria-label="${country.nameTr} referansını aç">Aç →</a>
       </article>`;
     }).join('');
   }
@@ -32,7 +28,7 @@
       </div>
       <div class="inline-country-badges">${AeroAtlas.membershipBadges(country.iso2)}</div>
       <div class="inline-capital"><b>◆</b><span><strong>${AeroAtlas.capitalSummary(country.iso2)}</strong>${info.note ? `<small>${info.note}</small>` : ''}</span></div>
-      ${airport ? `<div class="inline-airport"><span>${airport.name}</span>${AeroAtlas.airportPairHtml(airport)}</div>` : `<a class="text-link" href="map.html?country=${country.iso2}">Havalimanı kodlarını haritada aç →</a>`}
+      ${airport ? `<div class="inline-airport"><span><small>Referans örneği</small>${airport.name}</span>${AeroAtlas.airportPairHtml(airport)}</div>` : `<a class="text-link" href="map.html?country=${country.iso2}">Havalimanı kodlarını haritada aç →</a>`}
     `;
   }
 

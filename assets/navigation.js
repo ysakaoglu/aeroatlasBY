@@ -5,12 +5,12 @@
 
   const items = [
     ['home', 'index.html', 'Ana Sayfa'],
+    ['roles', 'roles.html', 'Rol Rehberi'],
     ['course', 'course.html', 'Program'],
     ['documents', 'documents.html', 'Belgeler'],
     ['culture', 'culture.html', 'Genel Kültür'],
     ['regions', 'regions.html', 'Bölgeler'],
-    ['quiz', 'quiz.html', 'Quiz'],
-    ['map', 'map.html', 'Harita']
+    ['quiz', 'quiz.html', 'Quiz']
   ];
 
   const desktopItems = items.map(([key, href, label]) =>
@@ -32,7 +32,7 @@
       <a class="mobile-nav-item ${page === 'course' ? 'active' : ''}" href="course.html"><span>▤</span><small>Program</small></a>
       <a class="mobile-nav-item ${page === 'map' ? 'active' : ''}" href="map.html"><span class="mobile-map-orb">◎</span><small>Harita</small></a>
       <a class="mobile-nav-item ${page === 'quiz' ? 'active' : ''}" href="quiz.html"><span>✦</span><small>Quiz</small></a>
-      <button id="moreMenuButton" class="mobile-nav-item ${['documents','culture','regions','sources'].includes(page) ? 'active' : ''}" type="button" aria-expanded="false" aria-controls="moreDrawer"><span>•••</span><small>Menü</small></button>
+      <button id="moreMenuButton" class="mobile-nav-item ${['roles','documents','culture','regions','sources'].includes(page) ? 'active' : ''}" type="button" aria-expanded="false" aria-controls="moreDrawer"><span>•••</span><small>Menü</small></button>
     </nav>
 
     <div id="moreDrawerBackdrop" class="drawer-backdrop" hidden></div>
@@ -40,8 +40,9 @@
       <div class="drawer-handle"></div>
       <div class="drawer-head"><div><small>Daha fazla</small><strong>Çalışma bölümleri</strong></div><button id="moreDrawerClose" type="button" aria-label="Menüyü kapat">×</button></div>
       <div class="drawer-grid">
+        <a href="roles.html"><span>◎</span><strong>Rol Rehberi</strong><small>Ne bilinir, ne güncel sistemden doğrulanır?</small></a>
         <a href="documents.html"><span>🛂</span><strong>Belgeler</strong><small>Pasaport, vize, sahtecilik, güvenlik</small></a>
-        <a href="culture.html"><span>◆</span><strong>Genel Kültür</strong><small>Ülkeler, başkentler ve özel başkent durumları</small></a>
+        <a href="culture.html"><span>◆</span><strong>Genel Kültür</strong><small>İsteğe bağlı ülke, başkent ve kod referansı</small></a>
         <a href="regions.html"><span>🌍</span><strong>Bölgeler</strong><small>Schengen, UK, Kanada ve operasyonlar</small></a>
         <a href="sources.html"><span>✓</span><strong>Kaynaklar</strong><small>ICAO, IATA ve resmî bağlantılar</small></a>
         <a href="course.html#gun-5"><span>🚪</span><strong>Gate & Boarding</strong><small>Programın son gün konusu</small></a>

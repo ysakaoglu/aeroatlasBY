@@ -29,7 +29,7 @@
     const render = () => {
       const done = Boolean(learned[id]);
       btn.classList.toggle('done', done);
-      btn.textContent = done ? '✓ Öğrendim' : 'Öğrendim olarak işaretle';
+      btn.textContent = done ? '✓ Gözden geçirildi' : 'Gözden geçirdim olarak işaretle';
       btn.setAttribute('aria-pressed', String(done));
     };
     btn.addEventListener('click', () => {
@@ -42,15 +42,12 @@
   });
 
   function updateProgress() {
-    const allKnownIds = [
-      'passport-types','refugee-seaman-residence','visas-stamps','security-features','forgery','ticket-boarding','inspection','passenger-types','insider-threat',
-      'schengen-concept','schengen-visa','schengen-docs','schengen-ops','uk-rules','uk-docs','canada-docs','kz-et-ops','south-america','singapore','gate-boarding'
-    ];
-    const count = allKnownIds.filter(id => learned[id]).length;
-    const pct = Math.round((count / allKnownIds.length) * 100);
+    const pageIds = [...new Set(buttons.map(button => button.dataset.learnedId).filter(Boolean))];
+    const count = pageIds.filter(id => learned[id]).length;
+    const pct = pageIds.length ? Math.round((count / pageIds.length) * 100) : 0;
     document.querySelectorAll('[data-study-progress]').forEach(el => el.textContent = `${pct}%`);
     document.querySelectorAll('[data-study-progress-bar]').forEach(el => el.style.width = `${pct}%`);
-    document.querySelectorAll('[data-study-progress-count]').forEach(el => el.textContent = `${count}/${allKnownIds.length}`);
+    document.querySelectorAll('[data-study-progress-count]').forEach(el => el.textContent = `${count}/${pageIds.length}`);
   }
   updateProgress();
 })();
