@@ -13,6 +13,8 @@
   const gestureHint = document.getElementById('gestureHint');
   const capitalToggle = document.getElementById('capitalToggle');
   const worldMapEl = document.getElementById('worldMap');
+  const mapShell = document.querySelector('.map-shell');
+  let sheetHideTimer;
 
   const map = L.map('worldMap', {
     center: [25, 10],
@@ -43,7 +45,17 @@
   let activeFilter = 'all';
   const capitalLayer = L.layerGroup().addTo(map);
   const capitalMarkers = [];
-  let capitalsVisible = localStorage.getItem('aeroatlas-capitals-visible') !== '0';
+  let capitalsVisible = getStoredValue('aeroatlas-capitals-visible') !== '0';
+
+  function getStoredValue(key) {
+    try { return localStorage.getItem(key); }
+    catch (_) { return null; }
+  }
+
+  function setStoredValue(key, value) {
+    try { localStorage.setItem(key, value); }
+    catch (_) {}
+  }
 
   function escapeHtml(value = '') {
     return String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;' }[ch]));
@@ -76,12 +88,12 @@
         });
         const marker = L.marker([point.lat, point.lng], {
           icon,
-          keyboard: true,
+          keyboard: false,
           title: `${point.name} — ${country.nameTr}`,
           riseOnHover: true
         });
         marker.on('click', e => {
-          L.DomEvent.stopPropagation(e);
+          if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
           const layer = findLayerByIso2(country.iso2);
           openCountry(country, layer);
           if (map.getZoom() < 4) map.flyTo([point.lat, point.lng], 4.25, { duration: .55 });
@@ -97,7 +109,7 @@
 
   function setCapitalsVisible(visible) {
     capitalsVisible = visible;
-    localStorage.setItem('aeroatlas-capitals-visible', visible ? '1' : '0');
+    setStoredValue('aeroatlas-capitals-visible', visible ? '1' : '0');
     if (visible) capitalLayer.addTo(map); else map.removeLayer(capitalLayer);
     capitalToggle?.classList.toggle('active', visible);
     capitalToggle?.setAttribute('aria-pressed', String(visible));
@@ -191,7 +203,8 @@
       </div>
       <p class="data-note">Not: IATA 3 harfli ve ICAO 4 harfli kodlar havalimanı/konum kodlarıdır; ülkenin tek bir IATA veya ICAO havalimanı kodu yoktur.</p>
     `;
-    sheet.classList.add('open');
+    sheetContent.scrollTop = 0;
+    setSheetOpen(true);
     sheetContent.querySelectorAll('[data-capital-lat]').forEach(button => {
       button.addEventListener('click', () => {
         const lat = Number(button.dataset.capitalLat);
@@ -290,15 +303,39 @@
     return found;
   }
 
-  function hideSheet() {
-    sheet.classList.remove('open');
+  function setSheetOpen(open) {
+    window.clearTimeout(sheetHideTimer);
+    sheet.setAttribute('aria-hidden', String(!open));
+    sheet.toggleAttribute('inert', !open);
+    sheet.inert = !open;
+    mapShell?.classList.toggle('sheet-open', open);
+    if (open) {
+      sheet.hidden = false;
+      sheetContent.scrollTop = 0;
+      requestAnimationFrame(() => {
+        if (sheet.getAttribute('aria-hidden') === 'false') {
+          sheetContent.scrollTop = 0;
+          sheet.classList.add('open');
+        }
+      });
+    } else {
+      sheet.classList.remove('open');
+      sheetHideTimer = window.setTimeout(() => {
+        if (sheet.getAttribute('aria-hidden') === 'true') sheet.hidden = true;
+      }, 300);
+    }
+  }
+
+  function hideSheet({ restoreFocus = false } = {}) {
+    setSheetOpen(false);
     if (selectedLayer && geoLayer) geoLayer.resetStyle(selectedLayer);
     selectedLayer = null;
     setCapitalSelection('');
     history.replaceState(null, '', location.pathname);
+    if (restoreFocus) worldMapEl?.focus({ preventScroll: true });
   }
 
-  sheetClose.addEventListener('click', hideSheet);
+  sheetClose.addEventListener('click', () => hideSheet({ restoreFocus: true }));
   map.on('click', hideSheet);
 
   resetView.addEventListener('click', () => {
@@ -330,6 +367,16 @@
   searchToggle.addEventListener('click', () => setSearchOpen(true));
   searchClose.addEventListener('click', () => setSearchOpen(false));
 
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (!searchPanel.hidden) {
+      setSearchOpen(false);
+      searchToggle.focus();
+    } else if (sheet.classList.contains('open')) {
+      hideSheet({ restoreFocus: true });
+    }
+  });
+
   searchInput.addEventListener('input', () => {
     const results = AeroAtlas.searchCountries(searchInput.value);
     searchResults.innerHTML = results.map(c => `
@@ -359,6 +406,7 @@
     const geo = await AeroAtlas.fetchWithFallback(AeroAtlas.GEOJSON_URLS);
     geoLayer = L.geoJSON(geo, {
       style: countryStyle,
+      bubblingMouseEvents: false,
       onEachFeature(feature, layer) {
         const country = featureCountry(feature);
         if (!country) return;
@@ -369,7 +417,7 @@
           className: 'country-tooltip'
         });
         layer.on('click', e => {
-          L.DomEvent.stopPropagation(e);
+          if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
           openCountry(country, layer);
         });
       }
@@ -383,14 +431,14 @@
     }
   } catch (err) {
     sheetContent.innerHTML = '<div class="sheet-empty"><span>⚠️</span><strong>Ülke sınırları yüklenemedi</strong><p>Harita altlığı açık, ancak ülke katmanı alınamadı. Bağlantıyı kontrol edip sayfayı yenileyin.</p></div>';
-    sheet.classList.add('open');
+    setSheetOpen(true);
   }
 
   const dismissHint = () => {
     gestureHint.classList.add('hide');
-    localStorage.setItem('aeroatlas-gesture-seen', '1');
+    setStoredValue('aeroatlas-gesture-seen', '1');
   };
-  if (localStorage.getItem('aeroatlas-gesture-seen')) gestureHint.classList.add('hide');
+  if (getStoredValue('aeroatlas-gesture-seen')) gestureHint.classList.add('hide');
   map.once('movestart', dismissHint);
   setTimeout(() => gestureHint.classList.add('hide'), 5500);
 })();

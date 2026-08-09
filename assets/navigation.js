@@ -32,11 +32,11 @@
       <a class="mobile-nav-item ${page === 'course' ? 'active' : ''}" href="course.html"><span>▤</span><small>Program</small></a>
       <a class="mobile-nav-item ${page === 'map' ? 'active' : ''}" href="map.html"><span class="mobile-map-orb">◎</span><small>Harita</small></a>
       <a class="mobile-nav-item ${page === 'quiz' ? 'active' : ''}" href="quiz.html"><span>✦</span><small>Quiz</small></a>
-      <button id="moreMenuButton" class="mobile-nav-item ${['documents','culture','regions','sources'].includes(page) ? 'active' : ''}" type="button"><span>•••</span><small>Menü</small></button>
+      <button id="moreMenuButton" class="mobile-nav-item ${['documents','culture','regions','sources'].includes(page) ? 'active' : ''}" type="button" aria-expanded="false" aria-controls="moreDrawer"><span>•••</span><small>Menü</small></button>
     </nav>
 
     <div id="moreDrawerBackdrop" class="drawer-backdrop" hidden></div>
-    <aside id="moreDrawer" class="more-drawer" aria-label="Daha fazla menü" aria-hidden="true">
+    <aside id="moreDrawer" class="more-drawer" aria-label="Daha fazla menü" aria-hidden="true" inert hidden>
       <div class="drawer-handle"></div>
       <div class="drawer-head"><div><small>Daha fazla</small><strong>Çalışma bölümleri</strong></div><button id="moreDrawerClose" type="button" aria-label="Menüyü kapat">×</button></div>
       <div class="drawer-grid">
@@ -53,15 +53,34 @@
   const closeBtn = document.getElementById('moreDrawerClose');
   const drawer = document.getElementById('moreDrawer');
   const backdrop = document.getElementById('moreDrawerBackdrop');
+  let drawerHideTimer;
 
-  function setDrawer(open) {
-    drawer.classList.toggle('open', open);
+  function setDrawer(open, { restoreFocus = false } = {}) {
+    window.clearTimeout(drawerHideTimer);
     drawer.setAttribute('aria-hidden', String(!open));
+    drawer.toggleAttribute('inert', !open);
+    drawer.inert = !open;
+    openBtn?.setAttribute('aria-expanded', String(open));
     backdrop.hidden = !open;
     document.body.classList.toggle('drawer-open', open);
+    if (open) {
+      drawer.hidden = false;
+      requestAnimationFrame(() => {
+        if (drawer.getAttribute('aria-hidden') === 'false') drawer.classList.add('open');
+      });
+      closeBtn?.focus({ preventScroll: true });
+    } else {
+      drawer.classList.remove('open');
+      drawerHideTimer = window.setTimeout(() => {
+        if (drawer.getAttribute('aria-hidden') === 'true') drawer.hidden = true;
+      }, 270);
+      if (restoreFocus) openBtn?.focus({ preventScroll: true });
+    }
   }
   openBtn?.addEventListener('click', () => setDrawer(true));
-  closeBtn?.addEventListener('click', () => setDrawer(false));
-  backdrop?.addEventListener('click', () => setDrawer(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setDrawer(false); });
+  closeBtn?.addEventListener('click', () => setDrawer(false, { restoreFocus: true }));
+  backdrop?.addEventListener('click', () => setDrawer(false, { restoreFocus: true }));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false, { restoreFocus: true });
+  });
 })();

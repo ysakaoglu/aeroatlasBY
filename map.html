@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;650&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=20260809-3" />
 </head>
 <body class="map-page">
   <div class="map-shell">
@@ -22,7 +22,7 @@
         <span>AeroAtlas</span>
         <small>Dünya + Başkent Haritası</small>
       </div>
-      <button id="searchToggle" class="icon-btn" aria-label="Ülke ara">⌕</button>
+      <button id="searchToggle" class="icon-btn" type="button" aria-label="Ülke ara">⌕</button>
     </header>
 
     <div id="searchPanel" class="search-panel" hidden>
@@ -35,20 +35,20 @@
     </div>
 
     <div class="map-filter-bar" role="group" aria-label="Harita filtresi">
-      <button class="filter-chip active" data-filter="all">Tümü</button>
-      <button class="filter-chip" data-filter="eu">AB</button>
-      <button class="filter-chip" data-filter="schengen">Schengen</button>
+      <button class="filter-chip active" type="button" data-filter="all">Tümü</button>
+      <button class="filter-chip" type="button" data-filter="eu">AB</button>
+      <button class="filter-chip" type="button" data-filter="schengen">Schengen</button>
       <span class="filter-divider" aria-hidden="true"></span>
       <button id="capitalToggle" class="capital-layer-chip active" type="button" aria-pressed="true"><span>◆</span> Başkentler</button>
     </div>
 
-    <button id="resetView" class="map-fab" aria-label="Dünya görünümüne dön">◎</button>
+    <button id="resetView" class="map-fab" type="button" aria-label="Dünya görünümüne dön">◎</button>
 
     <div class="map-gesture-hint" id="gestureHint">🤏 Yakınlaştır • ◆ başkent adları yakınlaşınca görünür</div>
 
-    <aside id="countrySheet" class="country-sheet" aria-live="polite" aria-label="Ülke bilgileri">
+    <aside id="countrySheet" class="country-sheet" aria-live="polite" aria-label="Ülke bilgileri" aria-hidden="true" inert hidden>
       <div class="sheet-handle" aria-hidden="true"></div>
-      <button id="sheetClose" class="sheet-close" aria-label="Bilgi kartını kapat">×</button>
+      <button id="sheetClose" class="sheet-close" type="button" aria-label="Bilgi kartını kapat">×</button>
       <div id="countrySheetContent" class="country-sheet-content">
         <div class="sheet-empty">
           <span>🌍</span>
@@ -63,6 +63,6 @@
   <script src="assets/country-data.js"></script>
   <script src="assets/capital-data.js"></script>
   <script src="assets/common.js"></script>
-  <script src="assets/map.js"></script>
+  <script src="assets/map.js?v=20260809-5"></script>
 </body>
 </html>

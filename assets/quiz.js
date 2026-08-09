@@ -106,7 +106,19 @@
   let answered = false;
 
   const bestKey = 'aeroatlas.quiz.best.v2';
-  const best = Number(localStorage.getItem(bestKey) || 0);
+  const readBest = () => {
+    try {
+      const value = Number(localStorage.getItem(bestKey) || 0);
+      return Number.isFinite(value) ? value : 0;
+    } catch (_) {
+      return 0;
+    }
+  };
+  const saveBest = value => {
+    try { localStorage.setItem(bestKey, String(value)); }
+    catch (_) {}
+  };
+  const best = readBest();
   const bestEl = document.querySelector('[data-best-score]');
   if (bestEl) bestEl.textContent = `${best}/${questions.length}`;
 
@@ -147,8 +159,8 @@
       render();
       return;
     }
-    const previousBest = Number(localStorage.getItem(bestKey) || 0);
-    if (score > previousBest) localStorage.setItem(bestKey, String(score));
+    const previousBest = readBest();
+    if (score > previousBest) saveBest(score);
     root.innerHTML = `
       <div class="quiz-progress"><span>Quiz tamamlandı</span><strong>${score}/${questions.length}</strong></div>
       <div class="progress-track" style="margin-top:10px"><span style="width:100%"></span></div>
